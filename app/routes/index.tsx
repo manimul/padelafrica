@@ -26,7 +26,7 @@ import Contact from '~/Components/contact';
 // loader() must be async!
 export async function loader() {
   const newsPosts = await getClient().fetch(
-    `*[_type == "news"]{ _id, title, slug, "featureImage": feature.asset->url
+    `*[_type == "news"] | order(publishedDate desc) { _id, title, slug, "featureImage": feature.asset->url
    }`
   );
   const aboutText = await getClient().fetch(

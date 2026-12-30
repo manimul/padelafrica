@@ -49,7 +49,7 @@ export default function News() {
       >
         <div className='grid grid-cols-1 md:grid-cols-3 gap-3 '>
           {newsPosts?.length > 0
-            ? newsPosts.slice(0, 6).map((news: any) => (
+            ? newsPosts.map((news: any) => (
                 <div
                   key={news._id}
                   className='flex flex-col group max-w-sm bg-white rounded-lg border border-gray-200 shadow-md dark:bg-slate-900 dark:border-slate-700 hover:-translate-y-1  transition ease-in-out'
