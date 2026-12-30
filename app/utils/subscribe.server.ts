@@ -1,10 +1,11 @@
 import { json } from 'remix';
 import type { ActionFunction } from 'remix';
 import nodemailer from 'nodemailer';
+import { isHuman, overLimit, visitorIp } from './spam.server';
 
 // Every form on the site is sent as an email. SMTP_PASS is a secret on Fly.
 const TO = process.env.FORMS_TO || 'hello@padelafrica.africa';
-const USER = process.env.SMTP_USER || 'website@padelafrica.africa';
+const USER = process.env.SMTP_USER || 'hello@padelafrica.africa';
 const ERROR_MESSAGE = `Sorry, something went wrong. Please email ${TO} instead.`;
 
 const transport = nodemailer.createTransport({
@@ -47,6 +48,22 @@ export const subscribeAction: ActionFunction = async ({ request }) => {
       form,
       error: true,
       message: 'Please enter a valid email address.',
+    });
+  }
+
+  const ip = visitorIp(request);
+  if (!(await isHuman(text(formData, 'cf-turnstile-response'), ip))) {
+    return json({
+      form,
+      error: true,
+      message: `We couldn't confirm you're not a robot. Please try again, or email ${TO}.`,
+    });
+  }
+  if (overLimit(ip)) {
+    return json({
+      form,
+      error: true,
+      message: `Too many messages just now. Please email ${TO} instead.`,
     });
   }
 

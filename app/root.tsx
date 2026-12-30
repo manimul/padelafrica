@@ -30,6 +30,7 @@ import * as gtag from '~/utils/gtags.client';
 import Button from './Components/button';
 type LoaderData = {
   gaTrackingId: string;
+  turnstileSiteKey?: string;
 };
 
 const CONSENT_COOKIE = 'padel-africa-consent';
@@ -37,6 +38,7 @@ const CONSENT_COOKIE = 'padel-africa-consent';
 export const loader: LoaderFunction = async () => {
   return json<LoaderData>({
     gaTrackingId: process.env.GA_TRACKING_ID || 'G-MV5HYEZ67F',
+    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY,
   });
 };
 
