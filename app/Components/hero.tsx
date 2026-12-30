@@ -1,3 +1,4 @@
+import { useFormState } from '~/utils/form-state';
 import { ActionFunction, Form, Link, useActionData } from 'remix';
 import heroImg from '../images/padel-hero.jpg';
 import padelImg from '../images/partners/padeltotal-logo.png';
@@ -14,19 +15,14 @@ interface HeroContent {
 }
 
 export default function Hero(props: HeroContent) {
-  let actionData = useActionData();
-  let state: 'idle' | 'success' | 'error' = actionData?.subscription
-    ? 'success'
-    : actionData?.error
-    ? 'error'
-    : 'idle';
+  const { state, message } = useFormState();
 
   return (
     <>
       <main className='[hero] container mx-auto bg-none pt-16 md:pt-32 md:pb-12 mb-12 md:-mt-16 px-8 sm:px-12 flex  flex-col md:flex-row align-middle md:justify-between  bg-cover  md:space-x-12	 '>
         <div className='w-full md:w-2/5 md:my-auto space-y-vw-2-min@xl md:py-16  '>
           <h1 className='text-4xl md:text-6xl font-heading uppercase '>
-            Padel has taken Europe by storm.
+            Padel has taken Europe by storm.{' '}
             <span className='inline md:block md:text-transparent md:bg-clip-text md:bg-gradient-to-br from-green-300  via-green-500 to-slate-900 dark:to-yellow-300'>
               Now it's time to bring it to Africa
             </span>
@@ -97,7 +93,7 @@ export default function Hero(props: HeroContent) {
               Submit
             </button>
           </fieldset>
-          <p>{actionData?.error ? actionData.message : <> &nbsp; </>}</p>
+          <p>{message || <> &nbsp; </>}</p>
         </Form>
         <div
           className='w-full md:w-2/5 my-10 text-slate-900  dark:text-white md:my-auto space-y-vw-4-min@xl bg-white dark:bg-slate-900 dark:bg-opacity-25  bg-opacity-50 backdrop-blur-lg shadow-2xl	 p-6    h-fit '
@@ -122,12 +118,14 @@ export default function Hero(props: HeroContent) {
             <img
               className='w-56 h-auto opacity-75 transition ease-in-ou  hover:opacity-100 hover:scale-105 cursor-pointer '
               src={padelImg}
+              alt='Padeltotal'
             />
           </a>
           <a href='https://padeliq.io/'>
             <img
               className='w-56 h-auto opacity-75   transition ease-in-out hover:opacity-100 hover:scale-105 cursor-pointer '
               src={padelIq}
+              alt='PadelIQ'
             />
           </a>
         </div>

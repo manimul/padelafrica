@@ -9,7 +9,7 @@ export const meta = () => {
     description:
       'Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. We believe that Africa is the next growth centre of the world and that it provides immense opportunities for the few who take the leap and expand to Africa.  ',
     keywords: 'padel, africa, sport, ghana, rwanda, kenya, uganda, community',
-    'og:image': `https://www.padel.africa${MetaImg}`,
+    'og:image': `https://www.padelafrica.africa${MetaImg}`,
   };
 };
 
@@ -115,11 +115,11 @@ export default function About() {
             <p>
               <strong>Website</strong> refers to Padel Africa, accessible from{' '}
               <a
-                href='https://padel.africa/'
+                href='https://www.padelafrica.africa/'
                 rel='external nofollow noopener'
                 target='_blank'
               >
-                https://padel.africa/
+                https://www.padelafrica.africa/
               </a>
             </p>
           </li>
@@ -526,11 +526,11 @@ export default function About() {
           <li>
             By visiting this page on our website:{' '}
             <a
-              href='https://padel.africa/policy'
+              href='https://www.padelafrica.africa/policy'
               rel='external nofollow noopener'
               target='_blank'
             >
-              https://padel.africa/policy
+              https://www.padelafrica.africa/policy
             </a>
           </li>
         </ul>

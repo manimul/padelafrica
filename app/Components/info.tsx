@@ -9,6 +9,7 @@ interface InfoContent {
 
 export default function Info(props: InfoContent) {
   const { aboutText } = useLoaderData();
+  const about = aboutText?.[0];
 
   const myPortableTextComponents = {
     types: {
@@ -27,7 +28,7 @@ export default function Info(props: InfoContent) {
     >
       <div className='md:w-2/5  space-y-4  '>
         <h2 className='text-2xl  font-heading font-black tracking-widest uppercase '>
-          {aboutText[0].title}
+          {about?.title || 'About Padel Africa'}
         </h2>
         <div className='main-content space-y-2 text-md'>
           <p>
@@ -61,7 +62,11 @@ export default function Info(props: InfoContent) {
         </div>
       </div>
       <figure className='md:w-1/2 bg-slate-300'>
-        <img className='w-full' src={aboutText[0].featureImage} />
+        <img
+          className='w-full'
+          src={about?.featureImage || infoImg}
+          alt='Padel Africa court'
+        />
       </figure>
     </section>
   );

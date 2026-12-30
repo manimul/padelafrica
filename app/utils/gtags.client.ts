@@ -1,5 +1,6 @@
 declare global {
   interface Window {
+    dataLayer: unknown[];
     gtag: (
       option: string,
       gaTrackingId: string,
@@ -7,6 +8,20 @@ declare global {
     ) => void;
   }
 }
+
+export const load = (trackingId: string) => {
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    // gtag.js needs the real `arguments` object, not an array
+    window.dataLayer.push(arguments);
+  };
+  (window.gtag as any)('js', new Date());
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${trackingId}`;
+  document.head.appendChild(script);
+};
 
 /**
  * @example

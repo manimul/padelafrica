@@ -1,3 +1,5 @@
+import { useFormState } from '~/utils/form-state';
+import { subscribeAction } from '~/utils/subscribe.server';
 import { ActionFunction, Form, useActionData, Link, Meta } from 'remix';
 
 import CTA from '~/Components/cta';
@@ -7,32 +9,7 @@ import Facts from '~/Components/facts';
 import CTAMail from '~/Components/cta-mail';
 import MetaImg from '~/images/meta-image.png';
 
-export let action: ActionFunction = async ({ request }) => {
-  let formData = await request.formData();
-  let email = formData.get('email');
-  let name = formData.get('name');
-
-  //process.env.CONVERTKIT_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-
-  const API_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-  const FORM_ID = '3022054';
-  const API = 'https://api.convertkit.com/v3/';
-
-  let res = await fetch(`${API}/forms/${FORM_ID}/subscribe`, {
-    method: 'post',
-    body: JSON.stringify({
-      email: email,
-      first_name: name,
-      api_key: API_KEY,
-    }),
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-  });
-
-  //console.log({ email }, { name }, { company });
-  return res.json();
-};
+export const action = subscribeAction;
 
 export const meta = () => {
   return {
@@ -41,17 +18,12 @@ export const meta = () => {
       'Contact Padel Africa and get in touch to discuss how you would like to be involved in bringing padel, as a sport, a lifestyle, and a community builder, to Africa.   ',
     keywords:
       'padel, africa, sport, contact, ghana, rwanda, kenya, uganda, community',
-    'og:image': `https://www.padel.africa${MetaImg}`,
+    'og:image': `https://www.padelafrica.africa${MetaImg}`,
   };
 };
 
 export default function Invest() {
-  let actionData = useActionData();
-  let state: 'idle' | 'success' | 'error' = actionData?.subscription
-    ? 'success'
-    : actionData?.error
-    ? 'error'
-    : 'idle';
+  const { state, message } = useFormState();
   const darkMode = false;
 
   return (
@@ -68,7 +40,7 @@ export default function Invest() {
           >
             <fieldset>
               <p className='font-heading text-xl  mb-4'>
-                Would you like to recieve our prospectus and learn more about
+                Would you like to receive our prospectus and learn more about
                 becoming a shareholder in Padel Africa? Share your details and
                 we will send you an information pack.
               </p>
@@ -106,7 +78,7 @@ export default function Invest() {
                 Submit
               </button>
             </fieldset>
-            <p>{actionData?.error ? actionData.message : <> &nbsp; </>}</p>
+            <p>{message || <> &nbsp; </>}</p>
           </Form>
           <div
             className='w-full  my-10 text-white md:my-auto space-y-vw-4-min@xl  bg-slate-900   shadow-2xl	 p-6    h-fit '

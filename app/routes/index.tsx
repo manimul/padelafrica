@@ -1,3 +1,6 @@
+import TeamPhoto from '~/Components/team-photo';
+import { getTeam } from '~/lib/sanity/team';
+import { subscribeAction } from '~/utils/subscribe.server';
 import {
   Form,
   Link,
@@ -15,7 +18,7 @@ import CTA from '~/Components/cta';
 import Hero from '~/Components/hero';
 import Info from '~/Components/info';
 import infoImg from '../images/about-pa.jpg';
-import { getClient, urlFor } from '~/lib/sanity/getClient';
+import { getClient } from '~/lib/sanity/getClient';
 import {
   PortableText,
   PortableTextTypeComponent,
@@ -25,25 +28,16 @@ import Contact from '~/Components/contact';
 
 // loader() must be async!
 export async function loader() {
-  const newsPosts = await getClient().fetch(
-    `*[_type == "news"] | order(publishedDate desc) { _id, title, slug, "featureImage": feature.asset->url
-   }`
-  );
   const aboutText = await getClient().fetch(
     `*[_type == "sections" && slug.current == "about-padel-africa" ]{ _id, title, overview, "featureImage": feature.asset->url
    }`
   );
 
-  const teamMembers = await getClient().fetch(
-    `*[_type == "team" && (myTags[0].value=="management" ||myTags[1].value=="management"  ) ]{ _id, title, boardPosition, myTags, linkedinUrl, overview,role, "featureImage": feature.asset->url
-   }`
-  );
-
-  const boardMembers = await getClient().fetch(
-    `*[_type == "team" && (myTags[0].value=="board" || myTags[1].value=="board"  ) ]{ _id, title, boardPosition, myTags, linkedinUrl, overview,role, "featureImage": feature.asset->url
-   }`
-  );
-  return { newsPosts, aboutText, teamMembers, boardMembers };
+  const [teamMembers, boardMembers] = await Promise.all([
+    getTeam('management'),
+    getTeam('board'),
+  ]);
+  return { aboutText, teamMembers, boardMembers };
 }
 
 // Server Side
@@ -59,41 +53,15 @@ export const meta = () => {
     description:
       'Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
     keywords: 'padel, africa, sport, ghana, rwanda, kenya, uganda, community',
-    'og:image': `https://www.padel.africa${MetaImg}`,
+    'og:image': `https://www.padelafrica.africa${MetaImg}`,
   };
 };
 
 // Client Side
 
-export let action: ActionFunction = async ({ request }) => {
-  let formData = await request.formData();
-  let email = formData.get('email');
-  let name = formData.get('name');
-  let company = formData.get('company');
-  //process.env.CONVERTKIT_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-
-  const API_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-  const FORM_ID = '3022054';
-  const API = 'https://api.convertkit.com/v3/';
-
-  let res = await fetch(`${API}/forms/${FORM_ID}/subscribe`, {
-    method: 'post',
-    body: JSON.stringify({
-      email: email,
-      first_name: name,
-      fields: { company: company },
-      api_key: API_KEY,
-    }),
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-  });
-
-  //console.log({ email }, { name }, { company });
-  return res.json();
-};
+export const action = subscribeAction;
 export default function Index() {
-  const { newsPosts, aboutText, teamMembers, boardMembers } = useLoaderData();
+  const { teamMembers, boardMembers } = useLoaderData();
   const darkMode = false;
 
   const myPortableTextComponents = {
@@ -113,7 +81,7 @@ export default function Index() {
             : ' linear-gradient(to right, rgba(15, 23, 42,1)'
         }     , rgba(255, 255, 255, 0.1)),url('${heroImg}')`,
       }}
-      className='text-slate-900 dark:text-white  bg-cover bg-fixed -mt-28  pt-16 md:pt-0  '
+      className='text-slate-900 dark:text-white  bg-cover bg-fixed md:-mt-28  '
     >
       <Hero
         heading='Padel has taken Europe by storm. Now it’s time to bring it to Africa.
@@ -135,98 +103,8 @@ export default function Index() {
         buttonTo='#contact'
       />
 
-      {/*
-
-
- <section className='[cta]  p-vw-32  space-x-10 flex '>
-        <figure className='w-1/4'>
-          <img src={infoImg} />
-        </figure>
-        <blockquote className='w-3/4 space-y-4  '>
-          <h2 className='text-4xl font-heading text-slate-900  dark:text-white'>
-            “ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-          </h2>
-
-        </blockquote>
-      </section>
-
-         <section
-        id='news'
-        className='[about]  p-vw-32 bg-white  dark:bg-slate-900 text-center space-y-vw-6-min@xl '
-      >
-        <h2 className='text-4xl font-bold text-slate-900 dark:text-white '>
-          News
-        </h2>
-
-        //SEARCH FILTER
-        <Form className='py-5'>
-          <label>
-            <input
-              type='text'
-              name='title'
-              placeholder='enter something'
-              className='border-2 rounded py-2 px-2'
-            />
-          </label>
-          <button
-            type='submit'
-            className='bg-green-500 hover:bg-green-800 text-white py-2 px-4 rounded mx-2'
-          >
-            Search{' '}
-          </button>
-        </Form>
-  */}
-
-      {/*
-        <div className='grid grid-cols-2 md:grid-cols-4 gap-6 '>
-          {films.slice(0, 4).map((film) => (
-            <div className='hover:shadow-2xl hover:scale-105 hover:font-bold cursor-pointer  p-4  space-y-vw-4-max@md'>
-              <img
-                className='aspect-square rounded-md  '
-                src={film.image}
-                alt={film.title}
-              />
-              <div>{film.title}</div>
-            </div>
-          ))}{' '}
-        </div>
-
-
-
-
-        <div className='grid grid-cols-2 md:grid-cols-4 gap-6 '>
-          {newsPosts?.length > 0
-            ? newsPosts.slice(0, 6).map((news: any) => (
-                <div
-                  key={news._id}
-                  className='hover:shadow-2xl hover:scale-105 hover:font-bold cursor-pointer  p-4  space-y-vw-4-max@md'
-                >
-                  <img
-                    src={urlFor(news.featureImage).width(500).url()}
-                    alt={news.title}
-                  />
-
-                  <Link
-                    className='text-slate-900 dark:text-white'
-                    to={news.slug.current}
-                  >
-                    {news.title}{' '}
-                  </Link>
-                </div>
-              ))
-            : null}
-        </div>
-      </section>
-
-
-
-
-
-          */}
-
       <section
-        id='news'
+        id='management'
         className='[about] mt-20  p-vw-32 bg-white  dark:bg-slate-900 text-center space-y-vw-6-min@xl '
       >
         <h2 className='text-2xl  font-heading font-black tracking-widest uppercase  text-slate-900 dark:text-white '>
@@ -235,26 +113,28 @@ export default function Index() {
 
         <div className='grid grid-cols-2 md:grid-cols-4 gap-6 '>
           {teamMembers?.length > 0
-            ? teamMembers?.slice(0, 6).map((teamMember: any) => (
+            ? teamMembers.map((teamMember: any) => (
                 <div
                   key={teamMember._id}
                   className='hover:shadow-2xl hover:scale-105 hover:font-bold cursor-pointer  p-4  space-y-vw-2-max@md'
                 >
-                  <img
-                    src={urlFor(teamMember.featureImage).width(500).url()}
-                    alt={teamMember.title}
+                  <TeamPhoto
+                    image={teamMember.featureImage}
+                    name={teamMember.title}
                   />
                   <h3 className='font-bold'>{teamMember.title} </h3>
-                  <p className='font-light uppercase text-xs opacity-50 mb-4'>
+                  <p className='font-light uppercase text-xs opacity-75 mb-4'>
                     {teamMember.role}{' '}
                   </p>
 
-                  <a
-                    className='text-slate-900 dark:text-green-500 underline cursor-pointer'
-                    href={teamMember.linkedinUrl}
-                  >
-                    Linkedin
-                  </a>
+                  {teamMember.linkedinUrl ? (
+                    <a
+                      className='text-slate-900 dark:text-green-500 underline cursor-pointer'
+                      href={teamMember.linkedinUrl}
+                    >
+                      Linkedin
+                    </a>
+                  ) : null}
                 </div>
               ))
             : null}
@@ -262,7 +142,7 @@ export default function Index() {
       </section>
 
       <section
-        id='news'
+        id='board'
         className='[about]  p-vw-32 bg-gray-100  dark:bg-slate-800 text-center space-y-vw-6-min@xl '
       >
         <h2 className='text-2xl  font-heading  tracking-widest uppercase  text-slate-900 dark:text-white '>
@@ -271,25 +151,27 @@ export default function Index() {
 
         <div className='grid grid-cols-2 md:grid-cols-4 gap-6 '>
           {boardMembers?.length > 0
-            ? boardMembers?.slice(0, 6).map((boardMember: any) => (
+            ? boardMembers.map((boardMember: any) => (
                 <div
                   key={boardMember._id}
                   className='hover:shadow-2xl hover:scale-105 hover:font-bold cursor-pointer  p-4  space-y-vw-2-max@md'
                 >
-                  <img
-                    src={urlFor(boardMember.featureImage).width(500).url()}
-                    alt={boardMember.title}
+                  <TeamPhoto
+                    image={boardMember.featureImage}
+                    name={boardMember.title}
                   />
                   <h3 className='font-bold'>{boardMember.title} </h3>
-                  <p className='font-light uppercase text-xs opacity-50 mb-4'>
+                  <p className='font-light uppercase text-xs opacity-75 mb-4'>
                     {boardMember.boardPosition}{' '}
                   </p>
-                  <a
-                    className='text-slate-900 dark:text-green-500 underline cursor-pointer'
-                    href={boardMember.linkedinUrl}
-                  >
-                    Linkedin
-                  </a>
+                  {boardMember.linkedinUrl ? (
+                    <a
+                      className='text-slate-900 dark:text-green-500 underline cursor-pointer'
+                      href={boardMember.linkedinUrl}
+                    >
+                      Linkedin
+                    </a>
+                  ) : null}
                 </div>
               ))
             : null}
@@ -305,7 +187,7 @@ export default function Index() {
             Contact Us
           </h2>
           <p className='base'>
-            If you are an invester, a potential partner or anyone interested in
+            If you are an investor, a potential partner or anyone interested in
             learning more about Padel Africa, you can reach us directly with the
             following details.
           </p>

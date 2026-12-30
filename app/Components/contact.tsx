@@ -43,7 +43,7 @@ export const meta = () => {
       'Contact Padel Africa and get in touch to discuss how you would like to be involved in bringing padel, as a sport, a lifestyle, and a community builder, to Africa.   ',
     keywords:
       'padel, africa, sport, contact, ghana, rwanda, kenya, uganda, community',
-    'og:image': `https://www.padel.africa${MetaImg}`,
+    'og:image': `https://www.padelafrica.africa${MetaImg}`,
   };
 };
 

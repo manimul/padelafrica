@@ -1,33 +1,14 @@
+import { subscribeAction } from '~/utils/subscribe.server';
 import { useLoaderData, MetaFunction, Link, Links } from 'remix';
-import { format, formatDistance, subDays } from 'date-fns';
 
 import { getClient } from '~/lib/sanity/getClient';
-import { PortableText } from '@portabletext/react';
-import { PortableTextComponents } from '@portabletext/react';
+import RichText from '~/Components/rich-text';
 import MetaImg from '~/images/meta-image.png';
 
 import HeroMain from '~/Components/hero-main';
 import CTAMail from '~/Components/cta-mail';
 
-const components: PortableTextComponents = {
-  marks: {
-    link: ({ value, children }) => {
-      const target = (value?.href || '').startsWith('http')
-        ? '_blank'
-        : undefined;
-      return (
-        <a
-          href={value?.href}
-          target={target}
-          className='underline font-bold hover:text-green-500 transition-colors ease-in-out'
-          //rel={target === '_blank' && 'noindex nofollow'}
-        >
-          {children}
-        </a>
-      );
-    },
-  },
-};
+export const action = subscribeAction;
 
 export async function loader({ params }: { params: any }) {
   // Query for _all_ documents with this slug
@@ -38,20 +19,20 @@ export async function loader({ params }: { params: any }) {
     { slug: params.slug }
   );
 
+  if (!initialData?.length) throw new Response('Not Found', { status: 404 });
+
   return { initialData };
 }
 
-export const meta: MetaFunction = ({ data = useLoaderData() }) => {
-  if (!data) {
+export const meta: MetaFunction = ({ data }) => {
+  if (!data?.initialData?.length) {
     return {
       title: 'Padel Africa Partners - More Than Sport',
       description:
         'Learn about how Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
-      'og:image': `https://www.padel.africa${MetaImg}`,
+      'og:image': `https://www.padelafrica.africa${MetaImg}`,
     };
   }
-
-  let { partner } = data.initialData[0];
 
   return {
     title: `Padel Africa Partners - ${data.initialData[0].title}`,
@@ -81,15 +62,7 @@ export default function Partner() {
           <h2 className=' text-lg font-heading uppercase tracking-widest'>
             Overview
           </h2>
-          {partner.overview?.length > 0
-            ? partner.overview.map((paragraphs: any) => (
-                <PortableText
-                  key={paragraphs._id}
-                  value={[paragraphs]}
-                  components={components}
-                />
-              ))
-            : null}
+          <RichText value={partner.overview} />
         </div>
 
         <div className=' bg-gradient-to-r from-slate-800 to-slate-900 text-white px-6 pt-6 pb-8 '>

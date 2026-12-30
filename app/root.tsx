@@ -9,11 +9,11 @@ import {
   ScrollRestoration,
   useLoaderData,
   useLocation,
-  useMatches,
+  useCatch,
 } from 'remix';
 
 import heroImg from './images/padel-hero.jpg';
-import CookieConsent from 'react-cookie-consent';
+import CookieConsent, { getCookieConsentValue } from 'react-cookie-consent';
 
 import { useState, useEffect } from 'react';
 import styles from './styles/tailwind.css';
@@ -27,14 +27,17 @@ import MetaImg from '~/images/meta-image.png';
 import { json } from 'remix';
 
 import * as gtag from '~/utils/gtags.client';
-import InfoBar from './Components/info-bar';
+import Button from './Components/button';
 type LoaderData = {
-  gaTrackingId: string | undefined;
+  gaTrackingId: string;
 };
 
-// Load the GA tracking id from the .env
+const CONSENT_COOKIE = 'padel-africa-consent';
+
 export const loader: LoaderFunction = async () => {
-  return json<LoaderData>({ gaTrackingId: process.env.GA_TRACKING_ID });
+  return json<LoaderData>({
+    gaTrackingId: process.env.GA_TRACKING_ID || 'G-MV5HYEZ67F',
+  });
 };
 
 export const meta: MetaFunction = () => {
@@ -113,6 +116,7 @@ export const Nav = (setDarkMode: {
           <a href='/' className='flex'>
             <img
               src={logoDark}
+              alt='Padel Africa'
               className={`block dark:hidden transition ease-in-out transform ${
                 isShrunk ? 'h-16' : 'md:h-16'
               } h-16`}
@@ -120,6 +124,7 @@ export const Nav = (setDarkMode: {
 
             <img
               src={logoLight}
+              alt='Padel Africa'
               className={`hidden dark:block  transition   ease-in-out transform ${
                 isShrunk ? 'h-16' : 'md:h-16'
               } h-16`}
@@ -129,9 +134,9 @@ export const Nav = (setDarkMode: {
             onClick={handleToggle}
             data-collapse-toggle='mobile-menu'
             type='button'
-            className='inline-flex items-center p-2 ml-3 text-sm rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600'
-            aria-controls='mobile-menu-2'
-            aria-expanded='false'
+            className='inline-flex items-center p-2 ml-3 text-sm text-gray-400 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600'
+            aria-controls='mobile-menu'
+            aria-expanded={navbarOpen}
           >
             <span className='sr-only'>Open main menu</span>
             {navbarOpen ? (
@@ -214,7 +219,10 @@ export const Nav = (setDarkMode: {
                 <Link to='/contact'>Contact </Link>
               </li>
               <li>
-                <a href='https://www.facebook.com/padelafrica' className=''>
+                <a
+                  href='https://www.facebook.com/padelafrica'
+                  aria-label='Facebook'
+                >
                   <svg
                     className={` ${navbarOpen ? 'hidden' : 'w-7 h-7'} `}
                     fill='currentColor'
@@ -242,7 +250,7 @@ export const Nav = (setDarkMode: {
                 {' '}
                 <a
                   href='https://www.linkedin.com/company/padelafrica/'
-                  className=''
+                  aria-label='LinkedIn'
                 >
                   <svg
                     className={` ${navbarOpen ? 'hidden' : 'w-7 h-7'} `}
@@ -271,7 +279,10 @@ export const Nav = (setDarkMode: {
               </li>
               <li>
                 {' '}
-                <a href='https://www.instagram.com/padel_africa/' className=''>
+                <a
+                  href='https://www.instagram.com/padel_africa/'
+                  aria-label='Instagram'
+                >
                   <svg
                     className={` ${navbarOpen ? 'hidden' : 'w-7 h-7'} `}
                     fill='currentColor'
@@ -350,21 +361,17 @@ export function Footer() {
   return (
     <footer className='   bg-slate-900   text-slate-900 dark:text-white'>
       <div className='sm:flex sm:items-center sm:justify-between px-4 sm:px-12 py-6  mx-auto font-heading uppercase text-md tracking-widest '>
-        <span className='text-sm sm:text-center  '>
-          © 2023{' '}
-          <Link
-            to='https://www.padel.africa'
-            target='_blank'
-            className='hover:underline'
-          >
+        <span className='block text-sm sm:text-center  '>
+          © {new Date().getFullYear()}{' '}
+          <Link to='/' className='hover:underline'>
             Padel Africa™
           </Link>
           . All Rights Reserved
         </span>
-        <span className=' sm:text-center font-heading uppercase text-md '>
+        <span className='block mt-2 sm:mt-0 sm:text-center font-heading uppercase text-md '>
           Padel Africa AB Org: 559341-5770
         </span>
-        <div className='flex mt-4 space-x-6 sm:justify-center sm:mt-0 font-heading uppercase text-md'>
+        <div className='flex flex-wrap mt-4 gap-x-6 gap-y-2 sm:justify-center sm:mt-0 font-heading uppercase text-md'>
           <Link to='/' className=''>
             Home
           </Link>
@@ -380,83 +387,133 @@ export function Footer() {
           <Link to='/contact' className=''>
             Contact
           </Link>
+          <Link to='/policy' className=''>
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>
   );
 }
 
-export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const location = useLocation();
-  const { gaTrackingId } = useLoaderData<LoaderData>();
-
-  useEffect(() => {
-    if (gaTrackingId?.length) {
-      gtag.pageview(location.pathname, gaTrackingId);
-    }
-  }, [location, gaTrackingId]);
-  const matches = useMatches();
+function Document({
+  title,
+  dark = true,
+  children,
+}: {
+  title?: string;
+  dark?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <html lang='en' className={` ${darkMode ? '' : 'dark'} scroll-smooth`}>
+    <html lang='en' className={`${dark ? 'dark' : ''} scroll-smooth`}>
       <head>
         <meta charSet='utf-8' />
         <meta name='viewport' content='width=device-width,initial-scale=1' />
-
-        <script></script>
-        {/*
-        <script
-          id='Cookiebot'
-          src='https://consent.cookiebot.com/uc.js'
-          data-cbid='64efa4ef-8da5-4c64-9e63-392bac18d3c1'
-          data-blockingmode='auto'
-          type='text/javascript'
-  ></script> */}
+        {title ? <title>{title}</title> : null}
         <Meta />
         <Links />
       </head>
       <body>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-MV5HYEZ67F`}
-        ></script>
-        <script
-          async
-          id='gtag-init'
-          dangerouslySetInnerHTML={{
-            __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-
-                gtag('config', 'G-MV5HYEZ67F', {
-                  page_path: window.location.pathname,
-                });
-              `,
-          }}
-        ></script>
-        {/*   
-        {matches[1].pathname != '/join-us' && <InfoBar />}
- */}
-
-        <Nav setDarkMode={setDarkMode} />
-        <Outlet />
-        <Footer />
-        <CookieConsent
-          location='bottom'
-          buttonText='Accept'
-          cookieName='padel-africa-cookie'
-          style={{ background: '#2B373B' }}
-          buttonStyle={{ color: '#4e503b', fontSize: '1rem' }}
-          expires={150}
-        >
-          This website uses cookies to enhance the user experience.{' '}
-        </CookieConsent>
-
-        <ScrollRestoration />
+        {children}
         <Scripts />
         {process.env.NODE_ENV === 'development' && <LiveReload />}
       </body>
     </html>
+  );
+}
+
+function MessagePage({ heading, body }: { heading: string; body: string }) {
+  return (
+    <>
+      <Nav setDarkMode={() => {}} />
+      <section className='bg-slate-900 text-white text-center px-8 py-32 space-y-6'>
+        <h1 className='text-4xl font-heading uppercase'>{heading}</h1>
+        <p>{body}</p>
+        <Button title='Back to Home' to='/' />
+      </section>
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
+  const location = useLocation();
+  const { gaTrackingId } = useLoaderData<LoaderData>();
+
+  useEffect(() => {
+    setAnalytics(getCookieConsentValue(CONSENT_COOKIE) === 'true');
+  }, []);
+
+  // Google Analytics only loads once the visitor has accepted cookies
+  useEffect(() => {
+    if (analytics) gtag.load(gaTrackingId);
+  }, [analytics, gaTrackingId]);
+
+  useEffect(() => {
+    if (analytics) gtag.pageview(location.pathname, gaTrackingId);
+  }, [location.pathname, analytics, gaTrackingId]);
+
+  return (
+    <Document dark={!darkMode}>
+      <Nav setDarkMode={setDarkMode} />
+      <Outlet />
+      <Footer />
+      <CookieConsent
+        location='bottom'
+        buttonText='Accept'
+        enableDeclineButton
+        declineButtonText='Decline'
+        cookieName={CONSENT_COOKIE}
+        style={{ background: '#2B373B' }}
+        buttonStyle={{ color: '#1e293b', fontSize: '1rem' }}
+        declineButtonStyle={{
+          background: 'transparent',
+          border: '1px solid #fff',
+          fontSize: '1rem',
+        }}
+        expires={150}
+        onAccept={() => setAnalytics(true)}
+      >
+        We use cookies to see how the site is used.{' '}
+        <Link to='/policy' className='underline'>
+          Privacy policy
+        </Link>
+      </CookieConsent>
+      <ScrollRestoration />
+    </Document>
+  );
+}
+
+export function CatchBoundary() {
+  const caught = useCatch();
+  const missing = caught.status === 404;
+  return (
+    <Document
+      title={missing ? 'Page not found - Padel Africa' : 'Padel Africa'}
+    >
+      <MessagePage
+        heading={missing ? 'Page not found' : 'Something went wrong'}
+        body={
+          missing
+            ? 'Sorry, that page does not exist or has moved.'
+            : 'Please try again in a moment.'
+        }
+      />
+    </Document>
+  );
+}
+
+export function ErrorBoundary({ error }: { error: Error }) {
+  console.error(error);
+  return (
+    <Document title='Something went wrong - Padel Africa'>
+      <MessagePage
+        heading='Something went wrong'
+        body='Please try again in a moment.'
+      />
+    </Document>
   );
 }

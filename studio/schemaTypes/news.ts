@@ -8,11 +8,14 @@ export default {
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (rule: any) => rule.required(),
     },
     {
       name: 'slug',
       title: 'Slug',
       type: 'slug',
+      description: 'The web address. Press Generate, and do not change it after publishing.',
+      validation: (rule: any) => rule.required(),
       options: {
         source: 'title',
         maxLength: 100,
@@ -22,11 +25,13 @@ export default {
       name: 'overview',
       title: 'Overview',
       type: 'blockContent',
+      description: 'The full article.',
     },
     {
       name: 'extract',
       title: 'Extract',
       type: 'blockContent',
+      description: 'Short introduction shown on the News page.',
     },
     {
       name: 'meta',
@@ -37,6 +42,8 @@ export default {
       name: 'publishedDate',
       title: 'Published date',
       type: 'datetime',
+      description: 'Sets the order on the News page. A future date does not delay the article.',
+      validation: (rule: any) => rule.required(),
     },
     {
       name: 'externalId',
@@ -48,6 +55,7 @@ export default {
       name: 'feature',
       title: 'Featured Image',
       type: 'image',
+      validation: (rule: any) => rule.required().assetRequired(),
       options: {
         hotspot: true,
       },

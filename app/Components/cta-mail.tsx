@@ -1,3 +1,4 @@
+import { useFormState } from '~/utils/form-state';
 import { Link, ActionFunction } from 'remix';
 import Button from './button';
 
@@ -9,38 +10,9 @@ interface CTAContent {
 }
 import { useParams, Form, useActionData } from '@remix-run/react';
 
-export let action: ActionFunction = async ({ request }) => {
-  let formData = await request.formData();
-  let email = formData.get('email');
-
-  //process.env.CONVERTKIT_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-
-  const API_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-  const FORM_ID = '3022054';
-  const API = 'https://api.convertkit.com/v3/';
-
-  let res = await fetch(`${API}/forms/${FORM_ID}/subscribe`, {
-    method: 'post',
-    body: JSON.stringify({
-      email: email,
-      api_key: API_KEY,
-    }),
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-  });
-
-  //console.log({ email }, { name }, { company });
-  return res.json();
-};
 
 export default function CTAMail(props: CTAContent) {
-  let actionData = useActionData();
-  let state: 'idle' | 'success' | 'error' = actionData?.subscription
-    ? 'success'
-    : actionData?.error
-    ? 'error'
-    : 'idle';
+  const { state, message } = useFormState('newsletter');
 
   const darkMode = false;
 
@@ -63,14 +35,15 @@ export default function CTAMail(props: CTAContent) {
           className='sm:gap-4 sm:flex max-w-xl mx-auto mt-8'
           aria-hidden={state === 'success'}
         >
+          <input type='hidden' name='form' value='newsletter' />
           <div className='sm:flex-1'>
-            <label htmlFor='email' className='sr-only'>
+            <label htmlFor='newsletter-email' className='sr-only'>
               Email
             </label>
             <input
               type='email'
               name='email'
-              id='email'
+              id='newsletter-email'
               placeholder='Email address'
               className='w-full p-3 bg-white border-gray-200 transition dark:bg-slate-800 dark:border-slate-700 dark:text-white  shadow-sm focus:ring focus:outline-none focus:ring-green-400 focus:border-white'
               required
@@ -96,7 +69,7 @@ export default function CTAMail(props: CTAContent) {
               />
             </svg>
           </button>
-          <p>{actionData?.error ? actionData.message : <> &nbsp; </>}</p>
+          <p>{message || <> &nbsp; </>}</p>
         </Form>
         <div
           className='w-full  my-10 text-slate-900  dark:text-white md:my-auto space-y-vw-4-min@xl p-6    h-fit '

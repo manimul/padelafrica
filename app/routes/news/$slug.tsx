@@ -1,39 +1,15 @@
+import { subscribeAction } from '~/utils/subscribe.server';
 import { useLoaderData, MetaFunction, Link, Links } from 'remix';
-import { format, formatDistance, subDays } from 'date-fns';
+import { format } from 'date-fns';
 
 import { getClient } from '~/lib/sanity/getClient';
-import { PortableText } from '@portabletext/react';
-import { PortableTextComponents } from '@portabletext/react';
+import RichText from '~/Components/rich-text';
 import MetaImg from '~/images/meta-image.png';
 
 import HeroMain from '~/Components/hero-main';
 import CTAMail from '~/Components/cta-mail';
 
-const components: PortableTextComponents = {
-  marks: {
-    // Ex. 1: custom renderer for the em / italics decorator
-    em: ({ children }) => (
-      <em className='text-gray-600 font-semibold'>{children}</em>
-    ),
-
-    // Ex. 2: rendering a custom `link` annotation
-    link: ({ value, children }) => {
-      const target = (value?.href || '').startsWith('http')
-        ? '_blank'
-        : undefined;
-      return (
-        <a
-          href={value?.href}
-          target={target}
-          className='underline font-bold hover:text-green-500 transition-colors ease-in-out'
-          //rel={target === '_blank' && 'noindex nofollow'}
-        >
-          {children}
-        </a>
-      );
-    },
-  },
-};
+export const action = subscribeAction;
 
 export async function loader({ params }: { params: any }) {
   // Query for _all_ documents with this slug
@@ -44,20 +20,20 @@ export async function loader({ params }: { params: any }) {
     { slug: params.slug }
   );
 
+  if (!initialData?.length) throw new Response('Not Found', { status: 404 });
+
   return { initialData };
 }
 
-export const meta: MetaFunction = ({ data = useLoaderData() }) => {
-  if (!data) {
+export const meta: MetaFunction = ({ data }) => {
+  if (!data?.initialData?.length) {
     return {
       title: 'Padel Africa News - More Than Sport',
       description:
         'Learn about how Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
-      'og:image': `https://www.padel.africa${MetaImg}`,
+      'og:image': `https://www.padelafrica.africa${MetaImg}`,
     };
   }
-
-  let { news } = data.initialData[0];
 
   return {
     title: `Padel Africa News - ${data.initialData[0].title}`,
@@ -69,15 +45,10 @@ export const meta: MetaFunction = ({ data = useLoaderData() }) => {
 export default function NewsPost() {
   let { initialData } = useLoaderData();
   let news = initialData[0];
-  let postDate2 = formatDistance(
-    subDays(new Date(news.publishedDate), 3),
-    new Date(),
-    { addSuffix: true }
-  );
-
-  let postDate =
-    'First published on ' +
-    format(new Date(news.publishedDate), 'dd MMMM yyyy');
+  let postDate = news.publishedDate
+    ? 'First published on ' +
+      format(new Date(news.publishedDate), 'dd MMMM yyyy')
+    : '';
 
   return (
     <>
@@ -92,15 +63,7 @@ export default function NewsPost() {
         id='news'
         className='p-6 md:px-32 max-w-4xl mx-auto  md:py-24  space-y-6   bg-white justify-between text-black '
       >
-        {news.overview?.length > 0
-          ? news.overview.map((paragraphs: any) => (
-              <PortableText
-                key={paragraphs._id}
-                value={[paragraphs]}
-                components={components}
-              />
-            ))
-          : null}
+        <RichText value={news.overview} />
       </section>
       <section>
         {' '}

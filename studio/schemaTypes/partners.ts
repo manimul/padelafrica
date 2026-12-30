@@ -8,11 +8,14 @@ export default {
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (rule: any) => rule.required(),
     },
     {
       name: 'slug',
       title: 'Slug',
       type: 'slug',
+      description: 'The web address. Press Generate, and do not change it after publishing.',
+      validation: (rule: any) => rule.required(),
       options: {
         source: 'title',
         maxLength: 100,
@@ -70,6 +73,7 @@ export default {
       name: 'feature',
       title: 'Featured Image',
       type: 'image',
+      validation: (rule: any) => rule.required().assetRequired(),
       options: {
         hotspot: true,
       },

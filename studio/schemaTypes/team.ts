@@ -8,6 +8,7 @@ export default {
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (rule: any) => rule.required(),
     },
     {
       name: 'role',
@@ -58,6 +59,7 @@ export default {
       name: 'feature',
       title: 'Featured Image',
       type: 'image',
+      validation: (rule: any) => rule.required().assetRequired(),
       options: {
         hotspot: true,
       },
