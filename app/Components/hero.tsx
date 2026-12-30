@@ -30,7 +30,7 @@ export default function Hero(props: HeroContent) {
 
           <p className='text-base  '>
             👋 Interested in a partnership?
-            <a className='underline' href='mailto:hello@padel.africa'>
+            <a className='underline' href='mailto:hello@padelafrica.africa'>
               {' '}
               Email us
             </a>{' '}

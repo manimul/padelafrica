@@ -193,7 +193,7 @@ export default function Index() {
           </p>
           <div className=' space-x-vw-4-min@xl  md:inline-flex justify-between text-slate-900'>
             <a
-              href='mailto:hello@padel.africa'
+              href='mailto:hello@padelafrica.africa'
               className='py-vw-4-min@xl-max@2xl px-vw-4-min@xl-max@2xl bg-gradient-to-br from-green-300   to-yellow-400 font-heading uppercase tracking-widest  hover:bg-gradient-to-tl hover:scale-105 shadow-2xl'
             >
               Email Us

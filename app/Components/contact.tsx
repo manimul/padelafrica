@@ -122,7 +122,7 @@ export default function Contact() {
                 </div>
               </a>
               <a
-                href='mailto:hello@padel.africa'
+                href='mailto:hello@padelafrica.africa'
                 className='flex items-center mt-2 text-slate-800 '
               >
                 <svg
@@ -142,7 +142,7 @@ export default function Contact() {
                   />
                 </svg>
                 <div className='ml-4 text-md tracking-wide font-semibold underline hover:text-green-500 transition-colors ease-in-out'>
-                  hello@padel.africa
+                  hello@padelafrica.africa
                 </div>
               </a>
             </div>
