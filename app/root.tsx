@@ -187,6 +187,12 @@ export const Nav = (setDarkMode: {
                 className='hover:underline  hover:underline-offset-4 hover:font-black  hover:opacity-100 transition-all ease-in-out  '
                 onClick={navbarOpen ? handleToggle : doNothing}
               >
+                <Link to='/company'>Company </Link>
+              </li>
+              <li
+                className='hover:underline  hover:underline-offset-4 hover:font-black  hover:opacity-100 transition-all ease-in-out  '
+                onClick={navbarOpen ? handleToggle : doNothing}
+              >
                 <Link to='/join-us'>Join Us </Link>
               </li>
               <li
@@ -194,6 +200,12 @@ export const Nav = (setDarkMode: {
                 onClick={navbarOpen ? handleToggle : doNothing}
               >
                 <Link to='/news'>News </Link>
+              </li>
+              <li
+                className='hover:underline  hover:underline-offset-4 hover:font-black  hover:opacity-100 transition-all ease-in-out  '
+                onClick={navbarOpen ? handleToggle : doNothing}
+              >
+                <Link to='/partners'>Partners </Link>
               </li>
               <li
                 className='hover:underline  hover:underline-offset-4 hover:font-black  hover:opacity-100 transition-all ease-in-out  '
@@ -339,7 +351,7 @@ export function Footer() {
     <footer className='   bg-slate-900   text-slate-900 dark:text-white'>
       <div className='sm:flex sm:items-center sm:justify-between px-4 sm:px-12 py-6  mx-auto font-heading uppercase text-md tracking-widest '>
         <span className='text-sm sm:text-center  '>
-          © 2022{' '}
+          © 2023{' '}
           <Link
             to='https://www.padel.africa'
             target='_blank'
@@ -385,7 +397,6 @@ export default function App() {
     }
   }, [location, gaTrackingId]);
   const matches = useMatches();
-  console.log(matches);
   return (
     <html lang='en' className={` ${darkMode ? '' : 'dark'} scroll-smooth`}>
       <head>
@@ -408,7 +419,7 @@ export default function App() {
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=G-MV5HYEZ67F`}
-        />
+        ></script>
         <script
           async
           id='gtag-init'
@@ -423,8 +434,10 @@ export default function App() {
                 });
               `,
           }}
-        />
+        ></script>
+        {/*   
         {matches[1].pathname != '/join-us' && <InfoBar />}
+ */}
 
         <Nav setDarkMode={setDarkMode} />
         <Outlet />

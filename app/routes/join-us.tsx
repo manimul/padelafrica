@@ -1,4 +1,5 @@
 import { ActionFunction, Form, useActionData, Link, Meta } from 'remix';
+import ReactPlayer from 'react-player';
 
 import CTA from '~/Components/cta';
 import Hero from '~/Components/campaign-hero';
@@ -38,7 +39,7 @@ export let action: ActionFunction = async ({ request }) => {
 
 export const meta = () => {
   return {
-    title: 'Join Padel Africa - Padel, More Than Sport',
+    title: 'Join Padel Africa - More Than Sport',
     description:
       'Learn about how you can join Padel Africa in bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Join Padel Africa in proving that padel is more than sport - it is impact. ',
     keywords:
@@ -145,32 +146,47 @@ export default function JoinUs() {
             <h2 className='font-heading text-2xl'>What do we want from you?</h2>
             <p className='font-bold italic'>
               We are looking for investors eager to be a part of an exciting and
-              groundbreaking investment.
+              groundbreaking investment, and are continually putting on webinars
+              and presentations to share information to interested parties.
             </p>
-            <p>
-              We are just about to set off on a roadshow where we will present
-              to audiences across Denmark and Sweden (see dates and locations on
-              this page).
-            </p>
-            <h3 className='font-bold mt-4 '>
-              We would like you to join us to learn:
-            </h3>{' '}
-            <ul className=' list-disc list-inside'>
-              <li>Why are we committed to bringing padel to Africa.</li>
-              <li>Who is on our team.</li>
-              <li>What makes us so capable of succeeding. </li>
-              <li>How you can join us.</li>
-            </ul>
+            <p>If you are interested in joining a presentation get in touch.</p>
           </div>
+          <h2 className='font-heading text-2xl'>
+            {' '}
+            You can watch all our past webinar events here:
+          </h2>
+
+          <span className='block mt-6'>
+            🇳🇴 Norwegian webinar with Håkan Tollefsen (Acenta - House of Padel)
+            - 25th January
+          </span>
+          <ReactPlayer url='https://fb.watch/iL4n5veyiX/' controls />
+          <span className='block mt-6'>
+            🇩🇰 Danish webinar with Frederik Bentler (Formand - Dansk Padel
+            Forbund) - 19th January
+          </span>
+          <ReactPlayer url='https://fb.watch/iL5dtZ8XDq/' controls />
+          <span className='block mt-6'>
+            🇸🇪 Swedish webinar with Erik Andersson (VD - PadelTotal) - 18th
+            January
+          </span>
+          <ReactPlayer url='https://fb.watch/iL5eYfUUuh/' controls />
         </div>
         <aside id='events' className='bg-gray-50 md:w-2/5 h-fit   space-y-2   '>
           <div className='p-8'>
             <h2 className='text-2xl font-heading pb-4'>Events</h2>
             <ul className='space-y-3 text-xs '>
-              <p className='italic'>
-                Register your interest in the form below and we will keep you
-                updated
-              </p>
+              <li className='line-through opacity-50'>
+                <strong>Online webinar - The Global Rise of Padel</strong> - 8th
+                November -
+                <a
+                  className='underline bold'
+                  href='https://www.crowdcast.io/e/the-rapid-global-rise-of/register?utm_source=profile&utm_medium=profile_web&utm_campaign=profile
+                  '
+                >
+                  Register here
+                </a>
+              </li>
               <li className='line-through opacity-50'>
                 <strong>Online webinar </strong> - 23rd August -
                 <a
@@ -187,22 +203,55 @@ export default function JoinUs() {
                   Email for details
                 </a>
               </li>
-              <li>
-                <strong>Gothenburg </strong> - date and time TBC
+              <li className='line-through opacity-50'>
+                <strong>Nordic Webinar Tour </strong> - 18th January 8pm CET -
+                🇸🇪 Swedish webinar with Erik Andersson (VD - PadelTotal) -{' '}
+                <a
+                  className='underline bold'
+                  href='https://www.linkedin.com/video/event/urn:li:ugcPost:7019647979045142528/'
+                >
+                  Linkedin
+                </a>{' '}
+                |{' '}
+                <a href='https://fb.me/e/2DQTEpVF6' className='underline bold'>
+                  Facebook
+                </a>
               </li>
-              <li>
-                <strong>Malmö</strong> - date and time TBC
+              <li className='line-through opacity-50'>
+                <strong>Nordic Webinar Tour </strong> - 19th January 8pm CET -
+                🇩🇰 Danish webinar with Frederik Bentler (Formand - Dansk Padel
+                Forbund)-{' '}
+                <a
+                  className='underline bold'
+                  href='https://www.linkedin.com/video/event/urn:li:ugcPost:7019616760236523521/'
+                >
+                  Linkedin
+                </a>{' '}
+                |{' '}
+                <a className='underline bold' href='https://fb.me/e/4daLMgEsv'>
+                  Facebook
+                </a>
               </li>
-              <li>
-                <strong>Helsingborg</strong> - date and time TBC
-              </li>
-              <li>
-                <strong>Jönköping</strong> - date and time TBC
-              </li>
-              <li>
-                <strong>Copenhagen</strong> - date and time TBC
+              <li className='line-through opacity-50'>
+                <strong>Nordic Webinar Tour </strong> - 25th January 8pm CET -
+                🇳🇴 Norwegian webinar with Håkan Tollefsen (Acenta - House of
+                Padel)-{' '}
+                <a
+                  className='underline bold'
+                  href='https://www.linkedin.com/video/event/urn:li:ugcPost:7019690293608263680/'
+                >
+                  Linkedin
+                </a>{' '}
+                |{' '}
+                <a className='underline bold' href='https://fb.me/e/2kqVAfjj5'>
+                  Facebook
+                </a>
               </li>
             </ul>
+            <p className='mt-6 '>
+              If you are interested in joining us for a presentation please let
+              us know by filling the form below.
+            </p>
           </div>
           <Form
             className='w-full   my-6 text-slate-900  dark:text-white md:my-auto space-y-vw-4-min@xl bg-white dark:bg-slate-900   bg-opacity-50 backdrop-blur-lg shadow-2xl	 p-12    h-fit '
@@ -211,7 +260,7 @@ export default function JoinUs() {
           >
             <fieldset>
               <p className='font-heading text-lg  uppercase mb-4'>
-                Interested in hearing more?
+                Interested in learning more about Padel Africa?
               </p>
               <div className='mb-6'>
                 <label htmlFor='name' className='block  text-xs   '>
@@ -228,7 +277,7 @@ export default function JoinUs() {
               </div>
               <div className='mb-6'>
                 <label htmlFor='email' className='block text-xs  '>
-                  Your email
+                  Your Email
                 </label>
                 <input
                   type='email'
@@ -241,22 +290,35 @@ export default function JoinUs() {
               </div>
 
               <div className='mb-6'>
+                <label htmlFor='phone' className='block text-xs  '>
+                  Your Phone
+                </label>
+                <input
+                  type='text'
+                  name='phone'
+                  id='phone'
+                  className='bg-gray-50 border border-gray-300 text-sm dark:text-slate-900  focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:placeholder-gray-400  dark:focus:border-blue-500'
+                  placeholder='01 23 456 789'
+                  required
+                />
+              </div>
+
+              <div className='mb-6 hidden'>
                 <label htmlFor='company' className='block text-xs '>
-                  Where would you like to meet us?
+                  Which webinar
                 </label>
                 <select
                   id='event'
                   name='event'
                   className='bg-gray-50 border border-gray-300 text-sm dark:text-slate-900   block w-full p-2.5    dark:focus:ring-blue-500 dark:focus:border-blue-500'
                 >
-                  <option value='stockholm'>Stockholm</option>
-                  <option value='gothenburg'>Gothenburg</option>
-                  <option value='malmo'>Malmö</option>
-                  <option value='helsingborg'>Helsingborg</option>
-                  <option value='jonkoping'>Jönköping</option>
-                  <option value='copenhagen'>Copenhagen</option>
-                  <option value='copenhagen'>Online</option>
-                  <option value='copenhagen'>Don't want to meet</option>
+                  <option value='swedish'>Swedish - 18th Jan - 8pm CET</option>
+                  <option value='danish'>Danish - 19th Jan - 8pm CET</option>
+                  <option value='norwegian'>
+                    Norwegian - 25th Jan - 8pm CET
+                  </option>
+
+                  <option value='all'>All of them</option>
                 </select>
               </div>
 
@@ -274,7 +336,9 @@ export default function JoinUs() {
             //className={ if (state === "sucess")  {'hidden'} else{'block'} }
             aria-hidden={state !== 'success'}
           >
-            <h2 className='text-2xl font-heading'>🚀 You're on the list!</h2>
+            <h2 className='text-2xl font-heading'>
+              🚀 Thank you for reaching out
+            </h2>
 
             <p>
               Thanks for expressing interest, you will be sent an email with

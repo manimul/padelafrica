@@ -9,6 +9,7 @@ import blockContent from './blockContent';
 import news from './news';
 import sections from './sections';
 import team from './team';
+import partners from './partners';
 
 // Then we give our schema to the builder and provide the result to Sanity
 export default createSchema({
@@ -21,6 +22,7 @@ export default createSchema({
     // in the studio.
 
     news,
+    partners,
     team,
     sections,
     // When added to this list, object types can be used as

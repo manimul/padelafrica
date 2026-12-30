@@ -55,7 +55,7 @@ export async function loader() {
 
 export const meta = () => {
   return {
-    title: 'Padel Africa - Padel, More Than Sport',
+    title: 'Padel Africa - More Than Sport',
     description:
       'Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
     keywords: 'padel, africa, sport, ghana, rwanda, kenya, uganda, community',

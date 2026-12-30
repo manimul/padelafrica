@@ -19,6 +19,15 @@ export const loader = () => {
       <loc>https://www.padel.africa/contact</loc>
       </url>
       <url>
+      <loc>https://www.padel.africa/partners</loc>
+      </url>
+      <url>
+      <loc>https://www.padel.africa/partners/padeliq</loc>
+      </url>
+      <url>
+      <loc>https://www.padel.africa/partners/padeltotal</loc>
+      </url>
+      <url>
       <loc>https://www.padel.africa/news/presenting-padel-africa-to-the-nigerian-embassy</loc>
       </url>
       <url>

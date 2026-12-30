@@ -50,7 +50,7 @@ export async function loader({ params }: { params: any }) {
 export const meta: MetaFunction = ({ data = useLoaderData() }) => {
   if (!data) {
     return {
-      title: 'Padel Africa News - Padel, More Than Sport',
+      title: 'Padel Africa News - More Than Sport',
       description:
         'Learn about how Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
       'og:image': `https://www.padel.africa${MetaImg}`,
@@ -78,8 +78,6 @@ export default function NewsPost() {
   let postDate =
     'First published on ' +
     format(new Date(news.publishedDate), 'dd MMMM yyyy');
-  console.log(postDate);
-  console.log(postDate2);
 
   return (
     <>

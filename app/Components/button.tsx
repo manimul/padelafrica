@@ -9,7 +9,7 @@ export default function Button(props: ButtonContent) {
   return (
     <Link
       to={props.to}
-      className=' inline-flex w-fit items-center  text-base font-heading text-center py-2 px-6 bg-gradient-to-br from-green-300  via-green-500 to-yellow-400  text-black font-bold hover:bg-gradient-to-tl hover:scale-105 shadow-2xl'
+      className=' inline-flex w-fit items-center capitalize  text-base font-heading text-center py-2 px-6 bg-gradient-to-br from-green-300  via-green-500 to-yellow-400  text-black font-bold hover:bg-gradient-to-tl hover:scale-105 shadow-2xl'
     >
       {props.title}
       <svg

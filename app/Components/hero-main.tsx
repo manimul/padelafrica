@@ -17,7 +17,9 @@ export default function HeroMain(props: HeroContent) {
     <>
       <main
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(15, 23, 42,1),rgba(255, 255, 255, 0.1)), url('${props.imgSrc}')`,
+          backgroundImage: props.imgSrc
+            ? ` linear-gradient(to right, rgba(15, 23, 42,1),rgba(255, 255, 255, 0.1)), url('${props.imgSrc}')`
+            : ` linear-gradient(to right, rgba(15, 23, 42,1),rgba(7, 13, 22, 1))`,
         }}
         className={`bg-[url(${props.imgSrc})] [hero]    mx-auto  pt-16  pb-12    px-8 sm:px-12 flex  flex-col md:flex-row align-middle md:justify-between  bg-cover  md:space-x-12	`}
       >

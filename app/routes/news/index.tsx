@@ -11,7 +11,7 @@ import MetaImg from '~/images/meta-image.png';
 
 export async function loader() {
   const newsPosts = await getClient().fetch(
-    `*[_type == "news"] | order(_createdAt desc) { _id, title, slug, "featureImage": feature.asset->url, extract
+    `*[_type == "news"] | order(publishedDate desc) { _id, title, slug, "featureImage": feature.asset->url, extract
        }`
   );
   return { newsPosts };
@@ -21,7 +21,7 @@ export const meta = () => {
   const { newsPosts } = useLoaderData();
 
   return {
-    title: 'Padel Africa News - Padel, More Than Sport',
+    title: 'Padel Africa News - More Than Sport',
     description:
       'Learn about how Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. Padel is more than sport - it is impact. ',
     keywords:
@@ -69,7 +69,7 @@ export default function News() {
                         {news.title}
                       </h5>
                     </Link>
-                    <p className='mb-3 font-normal text-gray-700 dark:text-gray-400 flex-grow'>
+                    <div className='mb-3 font-normal text-gray-700 dark:text-gray-400 flex-grow'>
                       {news.extract?.length > 0
                         ? news.extract.map((paragraphs: any) => (
                             <PortableText
@@ -79,7 +79,7 @@ export default function News() {
                             />
                           ))
                         : null}
-                    </p>
+                    </div>
                     <Button to={news.slug.current} title='Read More' />
                   </div>
                 </div>

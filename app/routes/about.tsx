@@ -5,7 +5,7 @@ import MetaImg from '~/images/meta-image.png';
 
 export const meta = () => {
   return {
-    title: 'About Padel Africa - Padel, More Than Sport',
+    title: 'About Padel Africa - More Than Sport',
     description:
       'Padel Africa is bringing padel, as a sport, a lifestyle, and a community builder, to Africa, starting with centers in Ghana and Rwanda. We believe that Africa is the next growth centre of the world and that it provides immense opportunities for the few who take the leap and expand to Africa.  ',
     keywords: 'padel, africa, sport, ghana, rwanda, kenya, uganda, community',

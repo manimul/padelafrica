@@ -38,7 +38,7 @@ export let action: ActionFunction = async ({ request }) => {
 
 export const meta = () => {
   return {
-    title: 'Contact Padel Africa - Padel, More Than Sport',
+    title: 'Contact Padel Africa - More Than Sport',
     description:
       'Contact Padel Africa and get in touch to discuss how you would like to be involved in bringing padel, as a sport, a lifestyle, and a community builder, to Africa.   ',
     keywords:
