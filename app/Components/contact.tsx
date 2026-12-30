@@ -1,4 +1,5 @@
-import { ActionFunction, Form, useActionData, Link, Meta } from 'remix';
+import SpamTrap from '~/Components/spam-trap';
+import { Form, useActionData, Link, Meta } from 'remix';
 
 import CTA from '~/Components/cta';
 import Hero from '~/Components/campaign-hero';
@@ -6,35 +7,6 @@ import BgImg from '~/images/web-bg.jpg';
 import Facts from '~/Components/facts';
 import CTAMail from '~/Components/cta-mail';
 import MetaImg from '~/images/meta-image.png';
-
-export let action: ActionFunction = async ({ request }) => {
-  let formData = await request.formData();
-  let email = formData.get('email');
-  let name = formData.get('name');
-  let message = formData.get('message');
-
-  //process.env.CONVERTKIT_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-
-  const API_KEY = 'lGf6kOnFOOC-YOikZD_YPw';
-  const FORM_ID = '3022054';
-  const API = 'https://api.convertkit.com/v3/';
-
-  let res = await fetch(`${API}/forms/${FORM_ID}/subscribe`, {
-    method: 'post',
-    body: JSON.stringify({
-      email: email,
-      first_name: name,
-      fields: { message: message },
-      api_key: API_KEY,
-    }),
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-  });
-
-  //console.log({ email }, { name }, { company });
-  return res.json();
-};
 
 export const meta = () => {
   return {
@@ -154,6 +126,7 @@ export default function Contact() {
             method='post'
             aria-hidden={state === 'success'}
           >
+            <SpamTrap />
             <fieldset>
               <p className='font-heading text-lg  uppercase mb-4'>
                 Send a message

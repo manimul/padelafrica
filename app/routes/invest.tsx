@@ -1,3 +1,4 @@
+import SpamTrap from '~/Components/spam-trap';
 import { useFormState } from '~/utils/form-state';
 import { subscribeAction } from '~/utils/subscribe.server';
 import { ActionFunction, Form, useActionData, Link, Meta } from 'remix';
@@ -38,6 +39,7 @@ export default function Invest() {
             method='post'
             aria-hidden={state === 'success'}
           >
+            <SpamTrap />
             <fieldset>
               <p className='font-heading text-xl  mb-4'>
                 Would you like to receive our prospectus and learn more about

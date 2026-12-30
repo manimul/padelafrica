@@ -1,3 +1,4 @@
+import SpamTrap from '~/Components/spam-trap';
 import { useFormState } from '~/utils/form-state';
 import { subscribeAction } from '~/utils/subscribe.server';
 import { ActionFunction, Form, useActionData, Link, Meta } from 'remix';
@@ -124,6 +125,7 @@ export default function Contact() {
             method='post'
             aria-hidden={state === 'success'}
           >
+            <SpamTrap />
             <fieldset>
               <p className='font-heading text-lg  uppercase mb-4'>
                 Send a message

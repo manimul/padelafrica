@@ -1,3 +1,4 @@
+import SpamTrap from '~/Components/spam-trap';
 interface resultsContent {
   name: string;
   emoji: string;
@@ -38,6 +39,7 @@ export default function VoteGameResults(props: resultsContent) {
           method='post'
           aria-hidden={state === 'success'}
         >
+          <SpamTrap />
           <fieldset className='flex '>
             <div className=' flex-grow'>
               <input

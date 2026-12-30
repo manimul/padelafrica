@@ -1,3 +1,4 @@
+import SpamTrap from '~/Components/spam-trap';
 import { useFormState } from '~/utils/form-state';
 import { ActionFunction, Form, Link, useActionData } from 'remix';
 import heroImg from '../images/padel-hero.jpg';
@@ -42,6 +43,7 @@ export default function Hero(props: HeroContent) {
           method='post'
           aria-hidden={state === 'success'}
         >
+          <SpamTrap />
           <fieldset>
             <p className='font-heading text-lg  uppercase'>
               Join the Mailing List

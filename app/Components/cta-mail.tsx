@@ -1,3 +1,4 @@
+import SpamTrap from '~/Components/spam-trap';
 import { useFormState } from '~/utils/form-state';
 import { Link, ActionFunction } from 'remix';
 import Button from './button';
@@ -35,6 +36,7 @@ export default function CTAMail(props: CTAContent) {
           className='sm:gap-4 sm:flex max-w-xl mx-auto mt-8'
           aria-hidden={state === 'success'}
         >
+          <SpamTrap />
           <input type='hidden' name='form' value='newsletter' />
           <div className='sm:flex-1'>
             <label htmlFor='newsletter-email' className='sr-only'>
